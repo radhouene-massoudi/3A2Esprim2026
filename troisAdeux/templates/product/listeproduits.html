@@ -1,0 +1,39 @@
+<h1>produits</h1>
+{% with x=0 %}
+<table border="2">
+    <tr>
+        <td>
+            id
+        </td>
+        <td>
+            name
+        </td>
+        <td>
+            createdAT
+        </td>
+        <td>
+            Action
+        </td>
+        {% for p in prod%}
+<tr>
+    {% if p.quantity %}
+    <td>{{p.id}}</td>
+    <td>{{p.name}}</td>
+    <td>{{p.createdAt |date:'d-m-y'}}</td>
+    <td>
+            <a href="{% url 'details' p.id %}">detail</a>
+        
+        <a href="/detail/{{p.id}}">detail 2</a>
+       
+        </td>
+        {% endif %}
+</tr>
+{% endfor %}
+    </tr>
+</table>
+{% endwith %}
+length: {{prod|length}}
+
+
+
+   
